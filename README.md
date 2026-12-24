@@ -7,6 +7,7 @@ Built with Next.js (static export) on [`@toyonix/web-kit`](https://github.com/To
 from the `web-starter` template. See [AGENTS.md](AGENTS.md).
 
 ```sh
+nix develop   # dev shell: Node 24, npm, gh
 npm ci
 npm run dev                                   # http://localhost:3000/
 GITHUB_TOKEN=$(gh auth token) npm run build   # static export to ./out
