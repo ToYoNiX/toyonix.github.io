@@ -103,8 +103,8 @@ in every toyonix app.
 - **Registry:** `lib/registry.ts` builds it at build time with `buildRegistry()` from
   `@toyonix/web-kit/registry/build`: public repos owned by `ToYoNiX` with the `toyonix-site`
   topic, using each repo's `"toyonix"` package.json field. `app/registry.json/route.ts`
-  writes it to `out/registry.json`. The layout and the landing page's app list use the same
-  data. A repo with an invalid or reserved slug fails the build on purpose.
+  writes it to `out/registry.json`. The layout's shared nav uses the same
+  data; the landing page has no app list. A repo with an invalid or reserved slug fails the build on purpose.
 - **Local builds:** without a token the GitHub API is rate-limited; use
   `GITHUB_TOKEN=$(gh auth token) npm run build`. Offline, dev falls back to an empty registry.
 

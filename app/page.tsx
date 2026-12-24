@@ -1,11 +1,9 @@
 import Image from "next/image";
 import { appHref } from "@toyonix/web-kit";
 import {
-  Badge,
   ButtonRow,
   Card,
   CardBody,
-  CardCta,
   CardGrid,
   CardMeta,
   CardTitle,
@@ -21,23 +19,15 @@ import {
   Tag,
   Tags,
 } from "@toyonix/web-kit/react";
-import type { AppStatus } from "@toyonix/web-kit/registry";
 import { beyondCode, howIWork, links, profile, projects, services, stack } from "@/content";
 import { LatestNotes } from "@/components/LatestNotes";
 import { Portrait } from "@/components/Portrait";
 import { getNotesSnapshot } from "@/lib/notes-feed";
 import { getRegistry } from "@/lib/registry";
 
-const STATUS_TONE: Record<AppStatus, "success" | "warning" | "neutral"> = {
-  live: "success",
-  beta: "warning",
-  archived: "neutral",
-};
-
 export default async function Home() {
   const [registry, notesSnapshot] = await Promise.all([getRegistry(), getNotesSnapshot()]);
-  const apps = registry.apps.filter((app) => app.status !== "archived");
-  const notes = apps.find((app) => app.id === "notes");
+  const notes = registry.apps.find((app) => app.id === "notes" && app.status !== "archived");
 
   return (
     <Container>
@@ -67,25 +57,6 @@ export default async function Home() {
 
       {/* Refreshed in the browser from /notes/feed.json: new notes appear without redeploying root. */}
       <LatestNotes snapshot={notesSnapshot} />
-
-      {apps.length > 0 ? (
-        <Section id="apps">
-          <SectionLabel>Apps</SectionLabel>
-          <CardGrid>
-            {apps.map((app) => (
-              <LinkCard key={app.id} href={app.path}>
-                <CardTop>
-                  <CardMeta>{app.path}</CardMeta>
-                  <Badge tone={STATUS_TONE[app.status]}>{app.status}</Badge>
-                </CardTop>
-                <CardTitle>{app.title}</CardTitle>
-                {app.description ? <CardBody>{app.description}</CardBody> : null}
-                <CardCta>Open →</CardCta>
-              </LinkCard>
-            ))}
-          </CardGrid>
-        </Section>
-      ) : null}
 
       <Section id="services">
         <SectionLabel>What I do</SectionLabel>
