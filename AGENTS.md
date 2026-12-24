@@ -103,8 +103,9 @@ in every toyonix app.
 - **Registry:** `lib/registry.ts` builds it at build time with `buildRegistry()` from
   `@toyonix/web-kit/registry/build`: public repos owned by `ToYoNiX` with the `toyonix-site`
   topic, using each repo's `"toyonix"` package.json field. `app/registry.json/route.ts`
-  writes it to `out/registry.json`. The layout's shared nav uses the same
-  data; the landing page has no app list. A repo with an invalid or reserved slug fails the build on purpose.
+  writes it to `out/registry.json`. The layout's shared nav uses the same data;
+  the landing page has no app list. A repo with an invalid or reserved slug fails the build on
+  purpose.
 - **Local builds:** without a token the GitHub API is rate-limited; use
   `GITHUB_TOKEN=$(gh auth token) npm run build`. Offline, dev falls back to an empty registry.
 
@@ -116,5 +117,4 @@ Root-only rules:
   cookies at `Path=/` outside the kit.
 - Root redeploys update every app's nav at runtime (they fetch `/registry.json`), so a new app
   repo appears everywhere once root is redeployed (web-kit's `sync-sites` does this first).
-- `deploy.yml` and the Pages source ("GitHub Actions") must stay as they are. The old Hugo site
-  is preserved on the `gh-pages` branch as a rollback.
+- `deploy.yml` and the Pages source ("GitHub Actions") must stay as they are.
