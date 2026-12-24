@@ -40,13 +40,13 @@ export default async function Home() {
           <Lead>{profile.intro}</Lead>
           <ButtonRow>
             {notes ? <LinkButton href={appHref("notes")}>Read my notes</LinkButton> : null}
-            <LinkButton href={links.cv} variant={notes ? "secondary" : "primary"}>
+            <LinkButton href={links.cv} data-metric="cv" variant={notes ? "secondary" : "primary"}>
               Download CV
             </LinkButton>
             <LinkButton href="#contact" variant="secondary">
               Get in touch
             </LinkButton>
-            <LinkButton href={links.github} variant="ghost">
+            <LinkButton href={links.github} data-metric="github" variant="ghost">
               GitHub ↗
             </LinkButton>
           </ButtonRow>
@@ -157,17 +157,19 @@ export default async function Home() {
         <SectionLabel>Let&apos;s build something</SectionLabel>
         <Lead>Open to work, freelance projects, and collaborations. I respond fast on WhatsApp.</Lead>
         <ButtonRow>
-          <LinkButton href={links.whatsapp}>Message me on WhatsApp</LinkButton>
-          <LinkButton href={links.email} variant="secondary">
+          <LinkButton href={links.whatsapp} data-metric="whatsapp">
+            Message me on WhatsApp
+          </LinkButton>
+          <LinkButton href={links.email} data-metric="email" variant="secondary">
             Email
           </LinkButton>
-          <LinkButton href={links.cv} variant="secondary">
+          <LinkButton href={links.cv} data-metric="cv" variant="secondary">
             CV (PDF)
           </LinkButton>
-          <LinkButton href={links.linkedin} variant="secondary">
+          <LinkButton href={links.linkedin} data-metric="linkedin" variant="secondary">
             LinkedIn ↗
           </LinkButton>
-          <LinkButton href={links.github} variant="ghost">
+          <LinkButton href={links.github} data-metric="github" variant="ghost">
             GitHub ↗
           </LinkButton>
         </ButtonRow>
