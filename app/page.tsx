@@ -40,7 +40,7 @@ export default async function Home() {
           <Lead>{profile.intro}</Lead>
           <ButtonRow>
             {notes ? <LinkButton href={appHref("notes")}>Read my notes</LinkButton> : null}
-            <LinkButton href={links.cv} data-metric="cv" variant={notes ? "secondary" : "primary"}>
+            <LinkButton href={links.cv} download data-metric="cv" variant={notes ? "secondary" : "primary"}>
               Download CV
             </LinkButton>
             <LinkButton href="#contact" variant="secondary">
@@ -163,7 +163,7 @@ export default async function Home() {
           <LinkButton href={links.email} data-metric="email" variant="secondary">
             Email
           </LinkButton>
-          <LinkButton href={links.cv} data-metric="cv" variant="secondary">
+          <LinkButton href={links.cv} download data-metric="cv" variant="secondary">
             CV (PDF)
           </LinkButton>
           <LinkButton href={links.linkedin} data-metric="linkedin" variant="secondary">

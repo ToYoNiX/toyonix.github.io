@@ -4,7 +4,7 @@
   "type": "module",
   "toyonix": {
     "title": "Home",
-    "description": "Assem Mohamed: backend engineering, DevOps, Linux. The front door to every toyonix app.",
+    "description": "Assem Mohamed: DevOps, AI agents, Linux. The front door to every toyonix app.",
     "nav": true,
     "order": 0,
     "status": "live"

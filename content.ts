@@ -6,9 +6,9 @@ export const profile = {
   name: "Assem Mohamed",
   location: "Giza, Egypt",
   photo: "/images/assem.webp",
-  eyebrow: "backend · DevOps · Linux",
+  eyebrow: "DevOps · AI agents · Linux",
   intro:
-    "I'm Assem, a backend engineer at Brokers Times. I build scalable APIs and backend services, ship them on Linux with Docker and Nginx, and care about clean architecture and deployments that don't break. Outside work I run a homelab, explore new tools, and contribute to open source.",
+    "I'm Assem, a software engineer at Brokers Times. I work on DevOps and AI agents: Ansible automation, Docker deployments that stay secure and don't break, and agent loops with tool calls. Outside work I run a homelab, explore new tools, and contribute to open source.",
 };
 
 export const links = {
@@ -18,11 +18,16 @@ export const links = {
   // A WhatsApp username link: on phones it opens the app; on computers WhatsApp's page offers
   // WhatsApp Desktop or WhatsApp Web. Keep the username key off, or visitors get asked for it.
   whatsapp: "https://wa.me/toyonix",
-  // public/assem-mohamed-cv.pdf: replace the file to update the CV.
-  cv: "/assem-mohamed-cv.pdf",
+  // public/AssemMohamedSaadMohamed_CV.pdf: replace the file to update the CV.
+  cv: "/AssemMohamedSaadMohamed_CV.pdf",
 };
 
 export const services = [
+  {
+    title: "Linux & DevOps",
+    description: "Production-grade Linux servers with Docker and open-source tools.",
+    items: ["Dockerizing applications", "VPS and server setup", "Nginx reverse proxies", "CI/CD pipelines"],
+  },
   {
     title: "Backend Engineering",
     description: "APIs that scale, built with Node.js, Express, and clean architecture.",
@@ -32,11 +37,6 @@ export const services = [
       "MongoDB / PostgreSQL / MySQL",
       "API docs with OpenAPI",
     ],
-  },
-  {
-    title: "Linux & DevOps",
-    description: "Production-grade Linux servers with Docker and open-source tools.",
-    items: ["Dockerizing applications", "VPS and server setup", "Nginx reverse proxies", "CI/CD pipelines"],
   },
 ];
 
